@@ -1,79 +1,86 @@
 # CircuitBench
 
-CircuitBench is a desktop application for designing and simulating digital logic circuits. Build circuits on an interactive grid, connect component pins with wires, toggle inputs, and watch signals update live.
+A desktop tool for building, testing, and simulating digital logic circuits. Place components on an interactive workspace, connect their pins, change input values, and observe signal changes in real time.
 
 ## Features
 
-- Drag-and-drop input switches, output indicators, and logic gates
-- AND, OR, NOT, XOR, NAND, NOR, and XNOR gates
-- Pin-to-pin wire connections
-- Live circuit simulation with animated HIGH signals
-- Truth-table generation for circuits with up to eight inputs
-- Circuit validation for missing connections and feedback loops
-- Component movement, relabeling, selection, and deletion
-- Workspace zoom, fit-to-circuit, and middle-mouse panning
-- Undo and redo
-- Save and load circuits as JSON
-- Built-in half-adder and full-adder examples
+- Drag-and-drop switches, logic gates, and output indicators
+- Supports AND, OR, NOT, XOR, NAND, NOR, and XNOR gates
+- Direct pin-to-pin wiring
+- Real-time simulation with animated HIGH signals
+- Truth tables supporting up to eight inputs
+- Detection of feedback loops and missing connections
+- Move, rename, select, and delete components
+- Adjustable zoom, workspace panning, and fit-to-circuit
+- Undo and redo support
+- JSON-based circuit saving and loading
+- Ready-to-use half-adder and full-adder circuits
 
 ## Requirements
 
-- Python 3.10 or newer
+- Python 3.10+
 - Tkinter
 
-Tkinter is included with most standard Python installations. On Debian or Ubuntu, install it with:
+Most Python installations already include Tkinter. Debian and Ubuntu users can install it using:
 
 ```bash
 sudo apt install python3-tk
 ```
 
-CircuitBench has no third-party Python package dependencies, so `requirements.txt` is intentionally empty.
+No external Python packages are required. The `requirements.txt` file is intentionally empty.
 
-## Run
+## Getting Started
 
-From the project folder:
+Open the project directory and run:
 
 ```bash
 python main.py
 ```
 
-On Windows, this also works:
+Alternatively, on Windows:
 
 ```bash
 py main.py
 ```
 
-## Basic workflow
+## Building a Circuit
 
-1. Drag an input switch, logic gate, or output indicator from the Components panel onto the workspace.
-2. Choose **Connect wire**.
-3. Click a component's output pin, then click a gate or output indicator input pin.
-4. Click an input switch to toggle its signal between `0` and `1`.
-5. Select a component or wire and press **Delete** to remove it.
-6. Choose **Truth table** to list every input combination and its outputs.
-7. Choose **Validate** to check the circuit structure.
-8. Use **Save** or **Open** to work with CircuitBench JSON files.
+1. Place components onto the workspace by dragging them from the Components panel.
+2. Select **Connect wire** to begin wiring.
+3. Click an output pin followed by an input pin.
+4. Toggle input switches between `0` and `1` to simulate signals.
+5. Select unwanted components or wires and press **Delete**.
+6. Open **Truth table** to view all possible input combinations and corresponding outputs.
+7. Select **Validate** to identify structural circuit problems.
+8. Use **Save** and **Open** to manage circuit JSON files.
 
-## Workspace controls
+## Controls
 
-| Action | Control |
+| Function | Shortcut / Action |
 |---|---|
-| Move a component | Drag with the left mouse button |
-| Connect components | Choose Connect wire, then click output and input pins |
-| Toggle an input | Click an input switch |
-| Pan workspace | Drag with the middle mouse button |
-| Zoom | Mouse wheel or the `+` / `−` buttons |
-| Fit circuit | Fit button |
-| Delete selection | Delete or Backspace |
-| Undo / redo | Ctrl+Z / Ctrl+Y |
-| Save / open | Ctrl+S / Ctrl+O |
-| Cancel a wire | Esc |
+| Move component | Left mouse button and drag |
+| Create connection | Connect wire, then select output and input pins |
+| Change input signal | Click the input switch |
+| Pan | Middle mouse button and drag |
+| Zoom in/out | Mouse wheel or `+` / `−` |
+| Fit workspace | Fit button |
+| Remove selection | Delete / Backspace |
+| Undo | Ctrl+Z |
+| Redo | Ctrl+Y |
+| Save circuit | Ctrl+S |
+| Open circuit | Ctrl+O |
+| Cancel connection | Esc |
 
-## Example circuits
+## Built-in Examples
 
-Choose **Half adder** or **Full adder** in the left panel to load a working example. Both examples can be edited, simulated, validated, and saved like circuits built from scratch.
+The left panel includes two example circuits:
 
-## Project structure
+- Half adder
+- Full adder
+
+Both examples support editing, simulation, validation, and saving, just like manually created circuits.
+
+## Project Structure
 
 ```text
 CircuitBench/
@@ -84,4 +91,5 @@ CircuitBench/
 └── .gitignore
 ```
 
-`main.py` contains the Tkinter interface. `circuit_engine.py` contains the circuit model, validation, simulation, truth-table generation, and built-in examples.
+- `main.py` handles the Tkinter user interface.
+- `circuit_engine.py` manages the circuit model, signal simulation, validation, truth tables, and example circuits.
